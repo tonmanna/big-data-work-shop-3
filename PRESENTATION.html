@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualization & Dashboard Workshop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 80px;
+            text-align: center;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Slide Backgrounds */
+        .slide-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .slide-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .slide-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .slide-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .slide-5 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .slide-6 {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .slide-7 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .slide-8 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 40px;
+        }
+
+        .content {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+            max-width: 1000px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-item p {
+            font-size: 1.1rem;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+            max-width: 1000px;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tech-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .tech-item p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .architecture {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 30px;
+            max-width: 900px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .architecture-box {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px 30px;
+            margin: 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .arrow {
+            font-size: 2rem;
+            display: inline-block;
+            margin: 0 15px;
+            vertical-align: middle;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+            max-width: 1000px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .benefits-list {
+            text-align: left;
+            display: inline-block;
+            margin-top: 30px;
+        }
+
+        .benefits-list li {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            list-style: none;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .benefits-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: white;
+            color: #667eea;
+            transform: scale(1.05);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .emoji-large {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.2rem; }
+            .subtitle { font-size: 1.2rem; }
+            .content { font-size: 1.1rem; }
+            .slide { padding: 40px 40px; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .tech-stack { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-counter">
+        <span id="current">1</span> / <span id="total">8</span>
+    </div>
+
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide slide-1 active">
+            <div class="emoji-large">📊</div>
+            <h1>Data Visualization & Dashboard</h1>
+            <p class="subtitle">Building Scalable IoT Monitoring Solutions</p>
+            <p style="font-size: 1.1rem; margin-top: 40px; opacity: 0.9;">
+                A comprehensive workshop on real-time data visualization with Docker, PostgreSQL, and React
+            </p>
+        </div>
+
+        <!-- Slide 2: What You'll Learn -->
+        <div class="slide slide-2">
+            <h2>🎯 What You'll Learn</h2>
+            <div class="benefits-list">
+                <ul>
+                    <li>Deploy PostgreSQL in Docker containers</li>
+                    <li>Massive data import and optimization strategies</li>
+                    <li>Build scalable REST APIs with TypeScript</li>
+                    <li>Create interactive dashboards with React</li>
+                    <li>Data filtering, aggregation, and visualization</li>
+                    <li>CSV export and reporting features</li>
+                    <li>Production-ready architecture patterns</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: Tech Stack -->
+        <div class="slide slide-3">
+            <h2>🛠️ Technology Stack</h2>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <h4>Backend</h4>
+                    <p>TypeScript, Express.js, PostgreSQL</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Frontend</h4>
+                    <p>React 18, TypeScript, Recharts, Vite</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Infrastructure</h4>
+                    <p>Docker, Docker Compose</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Database</h4>
+                    <p>PostgreSQL 15, Time-series data</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Key Features -->
+        <div class="slide slide-4">
+            <h2>✨ Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>📈 Interactive Charts</h4>
+                    <p>Real-time visualization of sensor data with Recharts library</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔍 Advanced Filtering</h4>
+                    <p>Filter by date range, sensor type, and location</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📥 Data Export</h4>
+                    <p>Download filtered data as CSV for analysis</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📊 Dashboard Metrics</h4>
+                    <p>Key statistics: temperature, humidity, pressure, AQ</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Architecture -->
+        <div class="slide slide-5">
+            <h2>🏗️ System Architecture</h2>
+            <div class="architecture">
+                <div>
+                    <div class="architecture-box">React App<br>Port 3000</div>
+                    <div class="arrow">↓</div>
+                    <div class="architecture-box">Express API<br>Port 3001</div>
+                    <div class="arrow">↓</div>
+                    <div class="architecture-box">PostgreSQL<br>Port 5432</div>
+                </div>
+                <p style="margin-top: 30px; font-size: 1rem; opacity: 0.9;">
+                    Clean separation of concerns with REST API communication
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Data & Scale -->
+        <div class="slide slide-6">
+            <h2>📈 Data at Scale</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">IoT Sensors</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">20K-100K+</div>
+                    <div class="stat-label">Data Points</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">30</div>
+                    <div class="stat-label">Days History</div>
+                </div>
+            </div>
+            <p style="margin-top: 40px; font-size: 1.1rem;">
+                Easily scalable to millions of records with proper indexing
+            </p>
+        </div>
+
+        <!-- Slide 7: Quick Start -->
+        <div class="slide slide-7">
+            <h2>🚀 Quick Start (5 Minutes)</h2>
+            <div class="content" style="text-align: left;">
+                <p style="margin-bottom: 20px;"><strong>1. Start Database</strong></p>
+                <code style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; display: block; margin-bottom: 20px;">
+                    docker-compose up -d postgres
+                </code>
+
+                <p style="margin-bottom: 20px;"><strong>2. Install Dependencies</strong></p>
+                <code style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; display: block; margin-bottom: 20px;">
+                    cd backend && npm install<br>
+                    cd frontend && npm install
+                </code>
+
+                <p style="margin-bottom: 20px;"><strong>3. Import Data & Start Servers</strong></p>
+                <code style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; display: block; margin-bottom: 20px;">
+                    npm run import-data<br>
+                    npm run dev
+                </code>
+
+                <p><strong>4. Open Dashboard</strong></p>
+                <code style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; display: block;">
+                    http://localhost:3000
+                </code>
+            </div>
+        </div>
+
+        <!-- Slide 8: Next Steps -->
+        <div class="slide slide-8">
+            <h2>🎓 Next Steps & Resources</h2>
+            <div class="benefits-list">
+                <ul>
+                    <li>✅ Complete the workshop project</li>
+                    <li>🚀 Add WebSocket for real-time updates</li>
+                    <li>🔐 Implement user authentication</li>
+                    <li>📱 Deploy to AWS/GCP/Azure</li>
+                    <li>📚 Explore advanced Recharts features</li>
+                    <li>⚡ Optimize query performance</li>
+                    <li>🌍 Scale to millions of records</li>
+                </ul>
+            </div>
+            <p style="margin-top: 40px; font-size: 1.2rem; font-weight: 600;">
+                Happy Building! 🎉
+            </p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="prev" onclick="previousSlide()">← Previous</button>
+        <button id="next" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            updateCounter();
+            updateButtons();
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function updateCounter() {
+            document.getElementById('current').textContent = currentSlide + 1;
+        }
+
+        function updateButtons() {
+            document.getElementById('prev').disabled = currentSlide === 0;
+            document.getElementById('next').disabled = currentSlide === totalSlides - 1;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        document.getElementById('total').textContent = totalSlides;
+        updateButtons();
+    </script>
+</body>
+</html>
