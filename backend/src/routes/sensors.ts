@@ -52,16 +52,16 @@ router.get('/:id/stats', async (req, res) => {
 
     const result = await pool.query(`
       SELECT
-        AVG(temperature) as avg_temperature,
-        MAX(temperature) as max_temperature,
-        MIN(temperature) as min_temperature,
-        AVG(humidity) as avg_humidity,
-        MAX(humidity) as max_humidity,
-        MIN(humidity) as min_humidity,
-        AVG(pressure) as avg_pressure,
+        AVG(temperature)::float as avg_temperature,
+        MAX(temperature)::float as max_temperature,
+        MIN(temperature)::float as min_temperature,
+        AVG(humidity)::float as avg_humidity,
+        MAX(humidity)::float as max_humidity,
+        MIN(humidity)::float as min_humidity,
+        AVG(pressure)::float as avg_pressure,
         MAX(air_quality) as max_air_quality,
         MIN(air_quality) as min_air_quality,
-        COUNT(*) as reading_count
+        COUNT(*)::int as reading_count
       FROM sensor_readings
       WHERE sensor_id = $1 AND timestamp > NOW() - INTERVAL '1 day' * $2
     `, [id, days]);

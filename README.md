@@ -46,9 +46,9 @@ A complete end-to-end workshop for building a scalable data visualization dashbo
 ### 1. Start PostgreSQL Database
 
 ```bash
-docker-compose up -d postgres
+docker compose up -d postgres
 # Wait for the database to be ready
-docker-compose logs postgres
+docker compose logs postgres
 ```
 
 ### 2. Setup Backend
@@ -60,7 +60,7 @@ npm install
 
 Create `.env` file:
 ```bash
-cp .env.example .env
+copy .env.example .env
 ```
 
 ### 3. Import Sample Data

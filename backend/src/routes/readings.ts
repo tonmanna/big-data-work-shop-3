@@ -122,14 +122,14 @@ router.get('/aggregate', async (req: Request, res: Response) => {
         DATE_TRUNC('${interval.split(' ')[1].toLowerCase()}', sr.timestamp) as time_bucket,
         s.name as sensor_name,
         s.sensor_type,
-        AVG(sr.temperature) as avg_temperature,
-        MAX(sr.temperature) as max_temperature,
-        MIN(sr.temperature) as min_temperature,
-        AVG(sr.humidity) as avg_humidity,
-        MAX(sr.humidity) as max_humidity,
-        AVG(sr.pressure) as avg_pressure,
+        AVG(sr.temperature)::float as avg_temperature,
+        MAX(sr.temperature)::float as max_temperature,
+        MIN(sr.temperature)::float as min_temperature,
+        AVG(sr.humidity)::float as avg_humidity,
+        MAX(sr.humidity)::float as max_humidity,
+        AVG(sr.pressure)::float as avg_pressure,
         AVG(sr.air_quality::float) as avg_air_quality,
-        COUNT(*) as reading_count
+        COUNT(*)::int as reading_count
       FROM sensor_readings sr
       JOIN sensors s ON sr.sensor_id = s.id
       WHERE 1=1

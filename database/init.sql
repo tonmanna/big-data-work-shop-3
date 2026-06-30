@@ -16,10 +16,7 @@ CREATE TABLE sensor_readings (
   humidity DECIMAL(5,2),
   pressure DECIMAL(8,2),
   air_quality INTEGER,
-  timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  INDEX idx_timestamp (timestamp),
-  INDEX idx_sensor_id (sensor_id),
-  INDEX idx_sensor_timestamp (sensor_id, timestamp)
+  timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Sample Sensors
@@ -38,3 +35,4 @@ INSERT INTO sensors (name, location, sensor_type, status) VALUES
 CREATE INDEX idx_readings_timestamp ON sensor_readings(timestamp);
 CREATE INDEX idx_readings_sensor_id ON sensor_readings(sensor_id);
 CREATE INDEX idx_readings_created ON sensor_readings(timestamp DESC);
+CREATE INDEX idx_readings_sensor_timestamp ON sensor_readings(sensor_id, timestamp);
